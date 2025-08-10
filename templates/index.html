@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>أداة التشفير الاحترافية</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- ✅ شريط التحكم الثابت -->
+  <div class="control-bar">
+    <div class="control-item">
+      <span class="control-label" data-ar="🌐 اللغة" data-en="🌐 Language">🌐 اللغة</span>
+      <label class="switch">
+        <input type="checkbox" id="langToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="control-item">
+      <span class="control-label" data-ar="🌙 الوضع الداكن" data-en="🌙 Dark Mode">🌙 الوضع الداكن</span>
+      <label class="switch">
+        <input type="checkbox" id="darkToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- ✅ واجهة التطبيق -->
+  <div class="container">
+    <h2 id="title" data-ar="🔐 تشفير وفك تشفير باستخدام RSA + AES" data-en="🔐 Encrypt & Decrypt with RSA + AES">
+      🔐 تشفير وفك تشفير باستخدام RSA + AES
+    </h2>
+
+    <label for="inputMessage" id="labelInput" data-ar="📩 الرسالة الأصلية:" data-en="📩 Original Message:">
+      📩 الرسالة الأصلية:
+    </label>
+    <textarea id="inputMessage" placeholder="اكتب رسالتك هنا..."></textarea>
+
+    <div class="buttons">
+      <button id="btnEncrypt" data-ar="تشفير" data-en="Encrypt">تشفير</button>
+      <button id="btnDecrypt" data-ar="فك التشفير" data-en="Decrypt">فك التشفير</button>
+      <button id="btnDownloadEnc" data-ar="📥 تحميل البيانات المشفرة" data-en="📥 Download Encrypted Data">📥 تحميل البيانات المشفرة</button>
+      <button id="btnDownloadDec" data-ar="📤 تحميل الرسالة الأصلية" data-en="📤 Download Original Message">📤 تحميل الرسالة الأصلية</button>
+    </div>
+
+    <label for="encryptedMessage" id="labelEncMsg" data-ar="🔒 الرسالة المشفرة:" data-en="🔒 Encrypted Message:">
+      🔒 الرسالة المشفرة:
+    </label>
+    <textarea id="encryptedMessage" readonly></textarea>
+
+    <label for="encryptedKey" id="labelEncKey" data-ar="🔑 المفتاح المشفر:" data-en="🔑 Encrypted Key:">
+      🔑 المفتاح المشفر:
+    </label>
+    <textarea id="encryptedKey" readonly></textarea>
+
+    <label for="decryptedMessage" id="labelDecMsg" data-ar="✅ الرسالة بعد فك التشفير:" data-en="✅ Decrypted Message:">
+      ✅ الرسالة بعد فك التشفير:
+    </label>
+    <textarea id="decryptedMessage" readonly></textarea>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
